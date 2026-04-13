@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>🛡️ 反诈人格测试 · 9型绝缘体鉴别</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f7f9fc 0%, #e9eef4 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      padding: 16px;
+      margin: 0;
+      color: #1e293b;
+    }
+
+    .test-card {
+      max-width: 700px;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-radius: 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 0 6px 12px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255,255,255,0.6);
+      padding: 28px 24px 32px;
+      border: 1px solid rgba(255,255,255,0.5);
+      transition: all 0.2s;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+      color: #0b1e33;
+    }
+
+    .subhead {
+      font-size: 0.95rem;
+      color: #5b6c85;
+      margin-bottom: 24px;
+      border-left: 4px solid #3b82f6;
+      padding-left: 16px;
+      font-weight: 400;
+    }
+
+    .progress-area {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .progress-text {
+      font-weight: 500;
+      font-size: 0.9rem;
+      background: #1e293b;
+      color: white;
+      padding: 4px 16px;
+      border-radius: 40px;
+      letter-spacing: 0.3px;
+    }
+
+    .progress-bar-bg {
+      height: 6px;
+      background: #dce3ec;
+      border-radius: 20px;
+      flex: 1;
+      margin-left: 16px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 5%;
+      background: #3b82f6;
+      border-radius: 20px;
+      transition: width 0.25s ease;
+    }
+
+    .question-panel {
+      margin-bottom: 24px;
+    }
+
+    .q-num {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #3b82f6;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .q-text {
+      font-size: 1.5rem;
+      font-weight: 550;
+      line-height: 1.35;
+      margin-bottom: 28px;
+      word-break: break-word;
+      color: #0f1825;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option {
+      background: white;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 16px 20px;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+      font-size: 1.05rem;
+      font-weight: 450;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .option:hover {
+      background: #f8fafc;
+      border-color: #b9c7da;
+    }
+
+    .option.selected {
+      background: #eef6ff;
+      border-color: #3b82f6;
+      box-shadow: 0 6px 12px rgba(59,130,246,0.08);
+    }
+
+    .option-marker {
+      width: 22px;
+      height: 22px;
+      border-radius: 30px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.8rem;
+      color: #3b82f6;
+      transition: 0.1s;
+      flex-shrink: 0;
+    }
+
+    .option.selected .option-marker {
+      border-color: #3b82f6;
+      background: #3b82f6;
+      color: white;
+    }
+
+    .nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 30px;
+      gap: 12px;
+    }
+
+    .btn {
+      background: white;
+      border: 1px solid #d0d9e8;
+      padding: 14px 24px;
+      border-radius: 60px;
+      font-weight: 550;
+      font-size: 1rem;
+      cursor: pointer;
+      color: #1e293b;
+      transition: all 0.15s;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+      backdrop-filter: blur(5px);
+      flex: 1;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: #1e293b;
+      border: 1px solid #1e293b;
+      color: white;
+      box-shadow: 0 8px 16px rgba(30,41,59,0.15);
+    }
+
+    .btn-primary:hover {
+      background: #0f1825;
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    .result-container {
+      text-align: center;
+    }
+
+    .badge {
+      background: #3b82f6;
+      color: white;
+      padding: 6px 16px;
+      border-radius: 60px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: inline-block;
+      margin-bottom: 16px;
+    }
+
+    .personality-tag {
+      font-size: 3.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin: 10px 0 8px;
+      color: #0b1e33;
+    }
+
+    .personality-sub {
+      font-size: 1.4rem;
+      font-weight: 400;
+      color: #4b6589;
+      margin-bottom: 20px;
+    }
+
+    .personality-desc {
+      background: #f1f5f9;
+      padding: 24px 22px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      line-height: 1.5;
+      margin: 24px 0;
+      border: 1px solid #e2eaf2;
+    }
+
+    .retry-btn {
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .error-tip {
+      color: #d7373f;
+      font-size: 0.9rem;
+      margin-top: 8px;
+      min-height: 24px;
+    }
+
+    .footer-note {
+      margin-top: 16px;
+      color: #6f7e95;
+      font-size: 0.8rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+<div class="test-card" id="app">
+  <!-- 测试主界面 -->
+  <div id="quizSection">
+    <h1>🛡️反诈·人格谱</h1>
+    <div class="subhead">9型绝缘体 · 哪一款是你？</div>
+    
+    <div class="progress-area">
+      <span class="progress-text" id="progressCount">1 / 20</span>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="progressFill" style="width: 5%;"></div>
+      </div>
+    </div>
+
+    <div id="questionArea" class="question-panel">
+      <!-- 动态渲染 -->
+    </div>
+    <div id="errorMsg" class="error-tip"></div>
+
+    <div class="nav-buttons">
+      <button class="btn" id="prevBtn" disabled>← 上一题</button>
+      <button class="btn btn-primary" id="nextBtn">下一题 →</button>
+    </div>
+    <div class="footer-note">题目无对错 · 诚实面对第一反应</div>
+  </div>
+
+  <!-- 结果展示界面 -->
+  <div id="resultSection" class="result-container hidden">
+    <div class="badge">🔍 你的反诈人格原型</div>
+    <div id="personalityName" class="personality-tag">WARY</div>
+    <div id="personalitySub" class="personality-sub">警惕者</div>
+    <div id="personalityDesc" class="personality-desc">
+      天生疑心重，不信天上掉馅饼，陌生链接免疫体质。
+    </div>
+    <button class="btn btn-primary retry-btn" id="retryBtn">🔄 重新测试</button>
+    <div class="footer-note" style="margin-top: 20px;">分享你的反诈人格，守护钱包</div>
+  </div>
+</div>
+
+<script>
+  (function(){
+    "use strict";
+
+    // ---------- 9种反诈人格定义 (与风格完全一致) ----------
+    const PERSONALITIES = {
+      WARY:  { code: 'WARY',  name: '警惕者',   desc: '天生疑心重，不信天上掉馅饼，陌生链接免疫体质。' },
+      NOGO:  { code: 'NO-GO', name: '拒接侠',   desc: '陌生电话不接、可疑短信不回、不明二维码不扫，边界感即安全感。' },
+      FACT:  { code: 'FACT',  name: '核查党',   desc: '你说啥我搜啥，聊天记录过搜索引擎，反手就是一个「已举报」。' },
+      CHEAP: { code: 'CHEAP', name: '白嫖怪',   desc: '要钱？那我先走了。坚信一切先收费的福利都是诈骗。' },
+      SLOW:  { code: 'SLOW',  name: '等等党',   desc: '再急的事让我先想30秒，冷静期里识破99%的话术。' },
+      TRACE: { code: 'TRACE', name: '反查人',   desc: '你让我下载APP？我先去应用商店看看差评和开发主体。' },
+      HOLD:  { code: 'HOLD',  name: '止损员',   desc: '察觉到一丝不对劲立刻切断对话，沉没成本说扔就扔。' },
+      FISHH: { code: 'FISHH', name: '钓鱼眼',   desc: '专盯话术漏洞，语法错误、链接变体、官方冒充一秒识别。' },
+      PURE:  { code: 'PURE',  name: '绝缘体',   desc: '无欲则刚，不贪色、不贪财、不贪快钱，骗子见了绕道走。' }
+    };
+
+    // 人格键列表 (用于累加)
+    const TRAITS = ['WARY', 'NOGO', 'FACT', 'CHEAP', 'SLOW', 'TRACE', 'HOLD', 'FISHH', 'PURE'];
+
+    // ---------- 20道题目 (弱化对错，增加区分度) ----------
+    // 每道题4个选项，每个选项包含对各个维度的加分权重
+    const questions = [
+      { // 1
+        text: "收到短信：「您预订的航班已取消，点击链接办理退改签，补偿300元。」你通常：",
+        options: [
+          { text: "直接删除，航班信息我只信官方App", weights: { NOGO:3, WARY:1 } },
+          { text: "复制链接到安全检测工具瞅一眼", weights: { FISHH:3, TRACE:1 } },
+          { text: "先打航空公司官方电话确认", weights: { FACT:3, SLOW:1 } },
+          { text: "退改还要链接？骗子无疑，无视", weights: { PURE:2, WARY:2 } }
+        ]
+      },
+      { // 2
+        text: "一个陌生「投资导师」拉你进群，群友天天发盈利截图，你会：",
+        options: [
+          { text: "直接退群并举报", weights: { NOGO:3, HOLD:1 } },
+          { text: "默默观察，截图去网上搜是不是杀猪盘", weights: { FISHH:2, TRACE:2 } },
+          { text: "看他们表演，反正我不投钱", weights: { CHEAP:3, PURE:1 } },
+          { text: "提醒群友小心，然后退群", weights: { WARY:2, HOLD:1, FACT:1 } }
+        ]
+      },
+      { // 3
+        text: "自称「淘宝客服」说你的快递丢了，要双倍赔款，让你加QQ发理赔链接。",
+        options: [
+          { text: "挂断，自己去淘宝订单里问店家", weights: { FACT:3, TRACE:1 } },
+          { text: "说「不需要赔了」直接挂掉", weights: { CHEAP:2, PURE:2 } },
+          { text: "问他工号和姓名，然后去官方渠道核实", weights: { TRACE:3, SLOW:1 } },
+          { text: "一听要加QQ就知道是坑，拉黑", weights: { FISHH:3, NOGO:1 } }
+        ]
+      },
+      { // 4
+        text: "很久没联系的朋友突然微信说「我姐出车祸，借我5000急用」，你会：",
+        options: [
+          { text: "让他发语音/打电话确认身份", weights: { FACT:3, WARY:1 } },
+          { text: "说「我也穷得叮当响」婉拒", weights: { CHEAP:3, PURE:1 } },
+          { text: "不回复，先联系共同好友核实", weights: { SLOW:2, TRACE:2 } },
+          { text: "直接删除，这年头盗号太多了", weights: { NOGO:2, HOLD:2 } }
+        ]
+      },
+      { // 5
+        text: "刷短视频看到「点赞兼职，日赚300」，私信让你下载某App接任务。",
+        options: [
+          { text: "反手举报账号，不废话", weights: { NOGO:2, FISHH:2 } },
+          { text: "先搜一下这个App是不是诈骗软件", weights: { TRACE:3, FACT:1 } },
+          { text: "心想「要我先垫钱？再见」", weights: { CHEAP:3, HOLD:1 } },
+          { text: "点开看看，但绝不充值", weights: { PURE:2, SLOW:1 } } // 微弱倾向
+        ]
+      },
+      { // 6
+        text: "收到银行短信：「您的账户异常即将冻结，请登录 www.icbc-vipp.com 验证」。",
+        options: [
+          { text: "仔细看域名，发现不对劲，删除", weights: { FISHH:3, WARY:1 } },
+          { text: "登录真正的银行App查一下", weights: { FACT:3, SLOW:1 } },
+          { text: "直接删短信，银行不会发这种链接", weights: { NOGO:2, PURE:2 } },
+          { text: "把链接复制到记事本分析", weights: { TRACE:3, FISHH:1 } }
+        ]
+      },
+      { // 7
+        text: "有人加微信说「你的社保卡被冻结」，要求你转账到安全账户。",
+        options: [
+          { text: "挂断，并拨打12333核实", weights: { FACT:3, TRACE:1 } },
+          { text: "回一句「好的，我马上去派出所问」", weights: { SLOW:2, WARY:2 } },
+          { text: "直接拉黑，这剧本太老了", weights: { NOGO:3, HOLD:1 } },
+          { text: "假装慌张套他话然后举报", weights: { FISHH:2, PURE:1 } }
+        ]
+      },
+      { // 8
+        text: "在二手平台卖东西，买家说「已付款但系统卡单」，发来一个二维码要你扫码处理。",
+        options: [
+          { text: "绝不扫码，让他联系平台客服", weights: { HOLD:3, WARY:1 } },
+          { text: "截图二维码去网上识别一下", weights: { TRACE:3, FISHH:1 } },
+          { text: "直接说「不卖了」拉黑", weights: { CHEAP:2, NOGO:2 } },
+          { text: "先看看平台内有没有这笔订单", weights: { FACT:3, SLOW:1 } }
+        ]
+      },
+      { // 9
+        text: "收到「ETC过期需要重新认证」的短信，里面附带链接。",
+        options: [
+          { text: "先搜一下「ETC短信诈骗」", weights: { FISHH:3, FACT:1 } },
+          { text: "无视，我根本没车", weights: { PURE:3, CHEAP:1 } },
+          { text: "去正规ETC App里查看", weights: { FACT:3, TRACE:1 } },
+          { text: "删除短信并标记骚扰", weights: { NOGO:2, WARY:2 } }
+        ]
+      },
+      { // 10
+        text: "线下有人让你扫码领免费玩偶/鸡蛋，但需要填写个人信息。",
+        options: [
+          { text: "拒绝，免费的东西最贵", weights: { CHEAP:3, PURE:1 } },
+          { text: "扫一下但填假信息", weights: { FISHH:2, TRACE:1 } },
+          { text: "直接走开，不贪小便宜", weights: { PURE:3, HOLD:1 } },
+          { text: "先看看二维码有没有异常", weights: { TRACE:3, WARY:1 } }
+        ]
+      },
+      { // 11
+        text: "接到「00」开头的电话，说你的护照涉及洗钱，要求视频做笔录。",
+        options: [
+          { text: "直接挂断，境外电话默认诈骗", weights: { NOGO:3, FISHH:1 } },
+          { text: "问对方警号，然后打110核实", weights: { FACT:3, SLOW:1 } },
+          { text: "边通话边搜索类似案例", weights: { TRACE:2, FISHH:2 } },
+          { text: "告诉他「我就在公安局上班」", weights: { PURE:2, WARY:1 } }
+        ]
+      },
+      { // 12
+        text: "微信群有人发「最新电影资源，加微信免费看」。",
+        options: [
+          { text: "忽略，资源站多的是", weights: { CHEAP:2, PURE:2 } },
+          { text: "提醒群友可能是钓鱼链接", weights: { WARY:2, HOLD:2 } },
+          { text: "加一下看看，但不下载任何东西", weights: { SLOW:1, FISHH:1 } },
+          { text: "举报该用户发布违规信息", weights: { NOGO:2, FACT:1 } }
+        ]
+      },
+      { // 13
+        text: "手机突然收到大量验证码短信，同时有人打电话说你的账号被盗。",
+        options: [
+          { text: "立即开启飞行模式，修改密码", weights: { HOLD:3, WARY:1 } },
+          { text: "冷静，这是「短信轰炸+诈骗」组合", weights: { FISHH:3, FACT:1 } },
+          { text: "不接任何电话，先查银行账户", weights: { SLOW:2, TRACE:2 } },
+          { text: "无视，反正没钱", weights: { CHEAP:3, PURE:1 } }
+        ]
+      },
+      { // 14
+        text: "收到「我是领导，换号了，给我转2万应急」。",
+        options: [
+          { text: "回拨老号码或当面确认", weights: { FACT:3, WARY:1 } },
+          { text: "回复「领导，上次借我的1万还没还呢」", weights: { FISHH:2, PURE:1 } },
+          { text: "无视，我领导没这么low", weights: { NOGO:2, HOLD:2 } },
+          { text: "先答应，然后报警", weights: { TRACE:2, HOLD:1 } }
+        ]
+      },
+      { // 15
+        text: "刷到「同城交友」App广告，照片很诱人，引导充值会员才能聊天。",
+        options: [
+          { text: "立刻划走，色字头上一把刀", weights: { PURE:3, CHEAP:1 } },
+          { text: "搜一下App评价，看看是不是骗充值的", weights: { TRACE:3, FACT:1 } },
+          { text: "下载但绝不充值，看它能怎样", weights: { SLOW:1, FISHH:1 } },
+          { text: "举报广告低俗诈骗", weights: { NOGO:2, WARY:1 } }
+        ]
+      },
+      { // 16
+        text: "接到电话：「您的孩子被绑架了，快转赎金」，背景有哭声。",
+        options: [
+          { text: "强制镇定，先联系孩子/老师", weights: { HOLD:3, FACT:1 } },
+          { text: "问对方孩子的名字和学校", weights: { FISHH:3, WARY:1 } },
+          { text: "挂断，这是经典骗局", weights: { NOGO:2, PURE:1 } },
+          { text: "一边通话一边让旁人报警", weights: { SLOW:2, TRACE:2 } }
+        ]
+      },
+      { // 17
+        text: "网购后接到电话说「质量有问题要召回，给你退款」，让你开启屏幕共享。",
+        options: [
+          { text: "听到屏幕共享直接挂断", weights: { HOLD:3, NOGO:1 } },
+          { text: "去官方店铺问客服是否属实", weights: { FACT:3, SLOW:1 } },
+          { text: "说「不用退了，东西挺好」", weights: { CHEAP:3, PURE:1 } },
+          { text: "假装配合，录下证据举报", weights: { FISHH:2, TRACE:2 } }
+        ]
+      },
+      { // 18
+        text: "看到「虚拟币稳赚不赔，内幕消息」的广告，你会：",
+        options: [
+          { text: "内心毫无波动，甚至想笑", weights: { PURE:3, CHEAP:1 } },
+          { text: "搜一下是不是资金盘", weights: { TRACE:3, FISHH:1 } },
+          { text: "直接关掉，不浪费一秒", weights: { NOGO:2, HOLD:2 } },
+          { text: "研究一下他们的骗术逻辑", weights: { FISHH:3, FACT:1 } }
+        ]
+      },
+      { // 19
+        text: "你的邮箱收到「年终奖调整通知」附件，发件人看起来像公司HR。",
+        options: [
+          { text: "先联系HR确认是否发了邮件", weights: { FACT:3, WARY:1 } },
+          { text: "查看发件人地址是不是公司域名", weights: { FISHH:3, TRACE:1 } },
+          { text: "不下载附件，可能是木马", weights: { HOLD:3, SLOW:1 } },
+          { text: "直接删除，公司不会邮件发钱", weights: { NOGO:2, PURE:1 } }
+        ]
+      },
+      { // 20
+        text: "遇到「扫码投票送礼品」，但需要授权微信个人信息。",
+        options: [
+          { text: "拒绝授权，礼品不要了", weights: { CHEAP:3, HOLD:1 } },
+          { text: "扫一下看看要哪些权限，太多就取消", weights: { TRACE:3, SLOW:1 } },
+          { text: "提醒周围人别扫", weights: { WARY:2, FACT:1 } },
+          { text: "从不参与路边扫码", weights: { PURE:3, NOGO:1 } }
+        ]
+      }
+    ];
+
+    // ----- 状态 -----
+    let currentIndex = 0;                // 0-19
+    const answers = new Array(20).fill(null); // 存储选中的选项索引 (0-3)
+    let quizCompleted = false;
+
+    // DOM 元素
+    const quizSection = document.getElementById('quizSection');
+    const resultSection = document.getElementById('resultSection');
+    const questionArea = document.getElementById('questionArea');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const progressCount = document.getElementById('progressCount');
+    const progressFill = document.getElementById('progressFill');
+    const errorMsg = document.getElementById('errorMsg');
+
+    const personalityName = document.getElementById('personalityName');
+    const personalitySub = document.getElementById('personalitySub');
+    const personalityDesc = document.getElementById('personalityDesc');
+    const retryBtn = document.getElementById('retryBtn');
+
+    // 渲染当前题目
+    function renderQuestion(index) {
+      const q = questions[index];
+      if (!q) return;
+
+      const selectedOpt = answers[index];
+      
+      let html = `
+        <div class="q-num">QUESTION ${index+1} · 反诈场景</div>
+        <div class="q-text">${q.text}</div>
+        <div class="options">
+      `;
+      
+      q.options.forEach((opt, optIdx) => {
+        const isSelected = (selectedOpt === optIdx);
+        html += `
+          <div class="option ${isSelected ? 'selected' : ''}" data-option-index="${optIdx}">
+            <span class="option-marker">${String.fromCharCode(65 + optIdx)}</span>
+            <span>${opt.text}</span>
+          </div>
+        `;
+      });
+      
+      html += `</div>`;
+      questionArea.innerHTML = html;
+
+      // 绑定选项事件
+      document.querySelectorAll('.option').forEach(el => {
+        el.addEventListener('click', (e) => {
+          const idx = parseInt(el.dataset.optionIndex, 10);
+          selectOption(currentIndex, idx);
+        });
+      });
+
+      // 更新进度文字和进度条
+      progressCount.innerText = `${index+1} / 20`;
+      const percent = ((index+1) / 20) * 100;
+      progressFill.style.width = `${percent}%`;
+
+      // 按钮状态
+      prevBtn.disabled = (index === 0);
+      if (index === 19) {
+        nextBtn.innerText = '🏁 查看结果';
+      } else {
+        nextBtn.innerText = '下一题 →';
+      }
+      
+      // 清空错误提示
+      errorMsg.innerText = '';
+    }
+
+    // 选择选项
+    function selectOption(qIndex, optIndex) {
+      answers[qIndex] = optIndex;
+      renderQuestion(qIndex); // 重新渲染高亮
+    }
+
+    // 下一题 / 提交
+    function handleNext() {
+      const selected = answers[currentIndex];
+      if (selected === null) {
+        errorMsg.innerText = '👀 请选择一个最贴近你真实反应的选项 (没有对错)';
+        return;
+      }
+
+      if (currentIndex === 19) {
+        // 最后一道，提交并计算结果
+        if (answers.includes(null)) {
+          // 以防万一
+          errorMsg.innerText = '请完成所有题目后再查看结果';
+          return;
+        }
+        calculateAndShowResult();
+        return;
+      }
+
+      // 移动到下一题
+      currentIndex++;
+      renderQuestion(currentIndex);
+    }
+
+    function handlePrev() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion(currentIndex);
+      }
+    }
+
+    // 计算人格得分
+    function calculateScores() {
+      const scores = {
+        WARY:0, NOGO:0, FACT:0, CHEAP:0, SLOW:0, TRACE:0, HOLD:0, FISHH:0, PURE:0
+      };
+
+      for (let i=0; i<questions.length; i++) {
+        const selectedIdx = answers[i];
+        if (selectedIdx === null) continue;
+        const opt = questions[i].options[selectedIdx];
+        const weights = opt.weights;
+        for (let trait in weights) {
+          if (scores.hasOwnProperty(trait)) {
+            scores[trait] += weights[trait];
+          }
+        }
+      }
+      return scores;
+    }
+
+    function getTopPersonality(scores) {
+      let maxScore = -1;
+      let topTrait = 'WARY'; // fallback
+      for (let t of TRAITS) {
+        if (scores[t] > maxScore) {
+          maxScore = scores[t];
+          topTrait = t;
+        }
+      }
+      return topTrait;
+    }
+
+    function calculateAndShowResult() {
+      const scores = calculateScores();
+      const topCode = getTopPersonality(scores);
+      const personality = PERSONALITIES[topCode];
+      
+      // 显示结果界面
+      quizSection.classList.add('hidden');
+      resultSection.classList.remove('hidden');
+      
+      personalityName.innerText = personality.code;
+      personalitySub.innerText = personality.name;
+      personalityDesc.innerText = personality.desc;
+      
+      quizCompleted = true;
+    }
+
+    // 重置测试
+    function resetTest() {
+      currentIndex = 0;
+      for (let i=0; i<answers.length; i++) answers[i] = null;
+      quizCompleted = false;
+      
+      quizSection.classList.remove('hidden');
+      resultSection.classList.add('hidden');
+      
+      renderQuestion(0);
+      prevBtn.disabled = true;
+      nextBtn.innerText = '下一题 →';
+      errorMsg.innerText = '';
+    }
+
+    // 事件绑定
+    nextBtn.addEventListener('click', handleNext);
+    prevBtn.addEventListener('click', handlePrev);
+    retryBtn.addEventListener('click', resetTest);
+
+    // 初始化渲染第一题
+    renderQuestion(0);
+
+    // 额外小优化: 如果用户直接点击查看结果但没答完题，不允许。
+  })();
+</script>
+</body>
+</html>
